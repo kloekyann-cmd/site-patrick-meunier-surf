@@ -27,7 +27,7 @@ export default function Gallery() {
           <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-4">
             Créations
           </p>
-          <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[0.9]">
+          <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[1.15]">
             Galerie
           </h2>
         </motion.div>

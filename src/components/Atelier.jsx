@@ -24,7 +24,7 @@ export default function Atelier() {
           <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-4">
             L'atelier
           </p>
-          <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-anthracite leading-[1.1]">
+          <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-anthracite leading-[1.15]">
             Le geste<br />
             <em className="not-italic text-anthracite/50">artisanal</em>
           </h2>

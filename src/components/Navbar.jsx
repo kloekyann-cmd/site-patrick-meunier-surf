@@ -26,7 +26,7 @@ export default function Navbar() {
         <div className="h-[72px] md:h-[96px] flex items-center justify-between">
 
           <a href="#hero" className="flex items-center shrink-0">
-            <div className="w-[52px] h-[52px] md:w-20 md:h-20 shrink-0">
+            <div className="h-12 w-12 md:h-16 md:w-16 shrink-0">
               <img src="/logo/mola-mola-logo.png" alt="Mola Mola" className="w-full h-full object-contain" />
             </div>
           </a>

@@ -37,7 +37,7 @@ export default function Contact() {
           <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-6">
             Contact
           </p>
-          <h2 className="font-display text-5xl sm:text-6xl font-bold text-sable leading-[0.9] mb-7">
+          <h2 className="font-display text-5xl sm:text-6xl font-bold text-sable leading-[1.15] mb-7">
             Nous contacter
           </h2>
 

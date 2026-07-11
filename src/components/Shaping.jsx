@@ -36,7 +36,7 @@ export default function Shaping() {
             transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true, margin: '-80px' }}
           >
-            <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[0.9] mb-8">
+            <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[1.15] mb-8">
               Sur mesure
             </h2>
             <p className="text-anthracite-mid/60 italic text-[15px] mb-10">
@@ -67,7 +67,7 @@ export default function Shaping() {
             transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true, margin: '-80px' }}
           >
-            <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[0.9] mb-8">
+            <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[1.15] mb-8">
               Réparation
             </h2>
             <p className="text-anthracite-mid/60 italic text-[15px] mb-10">

@@ -70,7 +70,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="font-display font-black text-[clamp(4rem,10vw,8rem)] text-sable leading-[0.88] tracking-tight mb-6"
+          className="font-display font-black text-[clamp(4rem,10vw,8rem)] text-sable leading-[1.15] tracking-tight mb-6"
         >
           Mola<br />
           <em className="not-italic text-sable/40">Mola</em>
