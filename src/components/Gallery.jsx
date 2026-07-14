@@ -1,15 +1,10 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import boardsData from '../../public/boards-gallery/boards-data.json';
 
-const planches = [
-  { label: 'Shortboard',   src: null, couleur: 'D8D0C4/9C9490' },
-  { label: 'Fish',         src: null, couleur: 'C4D4D0/7A9490' },
-  { label: 'Longboard',    src: '/gallery/board-longboard-turquoise.jpg', couleur: null },
-  { label: 'Mid-length',   src: null, couleur: 'C8D0C4/7A8A72' },
-  { label: 'Groveler',     src: null, couleur: 'C4CAD4/728090' },
-  { label: 'SUP',          src: '/gallery/board-red-sup.jpg', couleur: null },
-];
+const PAGE_SIZE = 6;
 
 const sectionAnim = {
   initial: { opacity: 0, y: 40 },
@@ -18,7 +13,73 @@ const sectionAnim = {
   viewport: { once: true, margin: '-80px' },
 };
 
+function Lightbox({ board, onClose }) {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [onClose]);
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        onClick={onClose}
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-anthracite/85 backdrop-blur-sm" />
+
+        {/* Panel */}
+        <motion.div
+          className="relative z-10 flex flex-col items-center"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.92 }}
+          transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <img
+            src={`/boards-gallery/${board.file}`}
+            alt={board.name}
+            className="max-h-[80vh] max-w-[90vw] object-contain rounded-sm shadow-2xl bg-white"
+          />
+          <p className="mt-4 font-display text-lg font-bold text-sable tracking-tight">
+            {board.name}
+          </p>
+        </motion.div>
+
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-20 w-9 h-9 flex items-center justify-center text-sable/70 hover:text-sable transition-colors duration-200"
+          aria-label="Fermer"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <line x1="4" y1="4" x2="16" y2="16" />
+            <line x1="16" y1="4" x2="4" y2="16" />
+          </svg>
+        </button>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
 export default function Gallery() {
+  const [count, setCount] = useState(PAGE_SIZE);
+  const [selected, setSelected] = useState(null);
+  const visible = boardsData.slice(0, count);
+  const remaining = boardsData.length - count;
+
+  const handleClose = useCallback(() => setSelected(null), []);
+
   return (
     <section id="galerie" className="py-32 lg:py-40 px-8 sm:px-12 lg:px-20 bg-sable-mid">
       <div className="max-w-7xl mx-auto">
@@ -37,37 +98,44 @@ export default function Gallery() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
           viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6"
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"
         >
-          {planches.map((p, i) => (
-            <div key={i} className="group cursor-pointer">
-
-              {/* Image container */}
-              <div className="aspect-[1/3] overflow-hidden bg-sable-dark/20 relative mb-3">
+          {visible.map((board, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-sm overflow-hidden shadow-sm cursor-zoom-in"
+              onClick={() => setSelected(board)}
+            >
+              <div className="aspect-[3/4] overflow-hidden">
                 <img
-                  src={p.src ?? `https://placehold.co/600x900/${p.couleur}?text=`}
-                  alt={p.label}
-                  className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                  src={`/boards-gallery/${board.file}`}
+                  alt={board.name}
+                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.04]"
                 />
-                {/* Overlay — desktop hover only */}
-                <div className="hidden sm:flex absolute inset-0 bg-gradient-to-t from-anthracite/75 via-anthracite/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-end pb-5 px-4">
-                  <p className="font-display text-xl font-bold text-sable tracking-tight">
-                    {p.label}
-                  </p>
-                </div>
               </div>
-
-              {/* Label below — always visible on mobile, visible on desktop too */}
-              <p className="text-sm font-medium text-anthracite group-hover:text-turquoise transition-colors duration-300">
-                {p.label}
-              </p>
-              <p className="text-[11px] text-anthracite-mid/50 italic mt-0.5">[Détails à venir]</p>
-
+              <div className="px-3 pb-3 pt-2 border-t border-sable-dark/20">
+                <p className="font-sans font-bold text-xs text-anthracite leading-snug">
+                  {board.name}
+                </p>
+              </div>
             </div>
           ))}
         </motion.div>
 
+        {remaining > 0 && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setCount(c => c + PAGE_SIZE)}
+              className="px-8 py-3 border border-anthracite text-anthracite font-sans font-medium text-sm tracking-widest uppercase hover:bg-anthracite hover:text-sable transition-colors duration-300"
+            >
+              Voir plus — {remaining} planches restantes
+            </button>
+          </div>
+        )}
+
       </div>
+
+      {selected && <Lightbox board={selected} onClose={handleClose} />}
     </section>
   );
 }

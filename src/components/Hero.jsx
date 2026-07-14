@@ -72,15 +72,14 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="font-display font-black text-[clamp(4rem,10vw,8rem)] text-sable leading-[1.15] tracking-tight mb-6"
         >
-          Mola<br />
-          <em className="not-italic text-sable/40">Mola</em>
+          Mola<br />Mola
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-[15px] text-sable/65 max-w-sm leading-relaxed mb-8"
+          className="text-[15px] text-sable/85 max-w-sm leading-relaxed mb-8"
         >
           Artisan-shaper · Réparations · Conception sur-mesure
         </motion.p>

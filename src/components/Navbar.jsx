@@ -23,12 +23,21 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="h-[72px] md:h-[96px] flex items-center justify-between">
+        <div className="h-[88px] md:h-[124px] flex items-center justify-between">
 
           <a href="#hero" className="flex items-center shrink-0">
-            <div className="h-12 w-12 md:h-16 md:w-16 shrink-0">
-              <img src="/logo/mola-mola-logo.png" alt="Mola Mola" className="w-full h-full object-contain" />
-            </div>
+            <img
+              src="/logo/mola-mola-logo.png"
+              alt="Mola Mola"
+              className="object-contain block md:hidden"
+              style={{ height: '64px', width: '64px' }}
+            />
+            <img
+              src="/logo/mola-mola-logo.png"
+              alt="Mola Mola"
+              className="object-contain hidden md:block"
+              style={{ height: '96px', width: '96px' }}
+            />
           </a>
 
           <ul className="hidden md:flex items-center gap-9 text-xs tracking-widest uppercase">
