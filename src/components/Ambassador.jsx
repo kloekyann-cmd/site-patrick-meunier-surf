@@ -12,7 +12,7 @@ export default function Ambassador() {
       }}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_220px] gap-10 lg:gap-16 lg:items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr_auto] gap-10 lg:gap-16 lg:items-center">
 
           {/* GAUCHE — photo gordon-3 */}
           <motion.div
@@ -20,7 +20,7 @@ export default function Ambassador() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true, margin: '-80px' }}
-            className="w-full max-w-[220px] mx-auto lg:mx-0"
+            className="w-full max-w-[260px] mx-auto lg:mx-0"
           >
             <div className="aspect-[3/4] overflow-hidden rounded-2xl shadow-md bg-sable-dark/30">
               <img
@@ -73,22 +73,22 @@ export default function Ambassador() {
             </a>
           </motion.div>
 
-          {/* DROITE — deux photos en quinconce */}
+          {/* DROITE — deux photos côte à côte */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true, margin: '-80px' }}
-            className="flex flex-col items-start gap-0 mx-auto lg:mx-0"
+            className="flex flex-row gap-4 mx-auto lg:mx-0"
           >
-            <div className="w-[200px] aspect-[3/4] overflow-hidden rounded-2xl shadow-md bg-sable-dark/30">
+            <div className="w-[240px] shrink-0 aspect-[3/4] overflow-hidden rounded-2xl shadow-md bg-sable-dark/30">
               <img
                 src="/partners/ambassadeur/gordon-1.jpg"
                 alt="Gordon Sikora, ambassadeur Mola Mola"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="w-[200px] aspect-[3/4] overflow-hidden rounded-2xl shadow-md bg-sable-dark/30 mt-[-60px] ml-8">
+            <div className="w-[240px] shrink-0 aspect-[3/4] overflow-hidden rounded-2xl shadow-md bg-sable-dark/30">
               <img
                 src="/partners/ambassadeur/gordon-2.jpg"
                 alt="Gordon Sikora en action"
