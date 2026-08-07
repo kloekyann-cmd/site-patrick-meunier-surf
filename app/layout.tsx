@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Bebas_Neue, Fredoka, Manrope } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
+  weight: ["300", "700"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -15,9 +23,58 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Mola Mola — Shaper artisan · Hossegor",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001"),
+  title: "Mola Mola — Shaper Artisan à Penmarc'h | Planches sur mesure & Réparation La Torche",
   description:
-    "Planches de surf sur mesure façonnées à la main depuis 1998. Réparation toutes marques. Hossegor, Landes.",
+    "Artisan-shaper à Penmarc'h, Patrick Meunier façonne vos planches de surf sur mesure et assure la réparation près de La Torche, Finistère. Devis gratuit.",
+  keywords: [
+    "shaper Penmarc'h",
+    "réparation planche surf La Torche",
+    "planche surf sur mesure Bretagne",
+    "atelier shaping Finistère",
+    "Mola Mola surf",
+    "artisan shaper Finistère",
+    "planche sur mesure Penmarc'h",
+    "réparation surf Plomeur",
+    "shaper Bretagne",
+    "surf La Torche Finistère",
+  ],
+  openGraph: {
+    title: "Mola Mola — Shaper Artisan à Penmarc'h",
+    description:
+      "Planches de surf sur mesure et réparation, façonnées à la main près de La Torche, Finistère.",
+    siteName: "Mola Mola",
+    locale: "fr_FR",
+    type: "website",
+    images: [
+      {
+        url: "/hero/hero-wave-patrick.jpg",
+        alt: "Patrick Meunier, artisan-shaper Mola Mola à Penmarc'h, Finistère",
+      },
+    ],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Mola Mola",
+  description:
+    "Artisan-shaper façonnant des planches de surf sur mesure et assurant la réparation de planches toutes marques, à Plomeur près de La Torche et Penmarc'h, Finistère.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "48 Trémillec",
+    addressLocality: "Plomeur",
+    postalCode: "29120",
+    addressCountry: "FR",
+  },
+  telephone: "+33678942206",
+  email: "molasurf@free.fr",
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 47.834278,
+    longitude: -4.293506,
+  },
 };
 
 export default function RootLayout({
@@ -26,8 +83,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${manrope.variable}`}>
-      <body className="bg-sable text-anthracite font-sans antialiased">{children}</body>
+    <html lang="fr" className={`${bebasNeue.variable} ${fredoka.variable} ${manrope.variable}`}>
+      <body className="bg-sable text-anthracite font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* Grain texture — fixed overlay, 4% opacity, imperceptible but adds paper depth */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            pointerEvents: 'none',
+            zIndex: 9999,
+            opacity: 0.04,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '200px 200px',
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -27,7 +27,7 @@ export default function Shaping() {
           Savoir-faire
         </motion.p>
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-28">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-0">
 
           {/* Colonne gauche : Sur mesure */}
           <motion.div
@@ -35,8 +35,9 @@ export default function Shaping() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true, margin: '-80px' }}
+            className="lg:pr-14"
           >
-            <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[1.15] mb-8">
+            <h2 className="font-brand font-bold text-4xl sm:text-5xl text-anthracite leading-[1.15] mb-8">
               Sur mesure
             </h2>
             <p className="text-anthracite-mid/60 italic text-[15px] mb-10">
@@ -66,8 +67,9 @@ export default function Shaping() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true, margin: '-80px' }}
+            className="lg:pl-14 lg:border-l lg:border-sable-dark/30"
           >
-            <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[1.15] mb-8">
+            <h2 className="font-brand font-bold text-4xl sm:text-5xl text-anthracite leading-[1.15] mb-8">
               Réparation
             </h2>
             <p className="text-anthracite-mid/60 italic text-[15px] mb-10">

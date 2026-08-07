@@ -12,7 +12,7 @@ export default function Navbar() {
   }, []);
 
   const linkBase = 'transition-colors duration-300';
-  const linkColor = scrolled ? 'text-anthracite-mid hover:text-anthracite' : 'text-sable/80 hover:text-sable';
+  const linkColor = scrolled ? 'text-anthracite-mid hover:text-anthracite' : 'text-anthracite hover:text-anthracite-mid';
 
   return (
     <header
@@ -23,21 +23,27 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="h-[88px] md:h-[124px] flex items-center justify-between">
+        <div className="h-[84px] md:h-[112px] flex items-center justify-between">
 
-          <a href="#hero" className="flex items-center shrink-0">
+          <a href="#hero" className="flex items-center gap-3 shrink-0">
             <img
               src="/logo/mola-mola-logo.png"
               alt="Mola Mola"
               className="object-contain block md:hidden"
-              style={{ height: '64px', width: '64px' }}
+              style={{ height: '60px', width: '60px' }}
             />
             <img
               src="/logo/mola-mola-logo.png"
               alt="Mola Mola"
               className="object-contain hidden md:block"
-              style={{ height: '96px', width: '96px' }}
+              style={{ height: '88px', width: '88px' }}
             />
+            <span
+              className={`font-brand font-bold text-4xl md:text-5xl tracking-wide transition-colors duration-300 ${scrolled ? 'text-anthracite' : 'text-sable'}`}
+              style={{ WebkitTextStroke: '1.5px currentColor', paintOrder: 'stroke fill' }}
+            >
+              Mola Mola
+            </span>
           </a>
 
           <ul className="hidden md:flex items-center gap-9 text-xs tracking-widest uppercase">
@@ -62,7 +68,7 @@ export default function Navbar() {
           </ul>
 
           <div className={`md:hidden flex gap-5 text-xs tracking-widest uppercase ${linkBase} ${
-            scrolled ? 'text-anthracite-mid' : 'text-sable/80'
+            scrolled ? 'text-anthracite-mid' : 'text-anthracite'
           }`}>
             <a href="#services" className="hover:opacity-75 transition-opacity">Planches</a>
             <a href="#atelier"  className="hover:opacity-75 transition-opacity">Atelier</a>

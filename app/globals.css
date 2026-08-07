@@ -13,14 +13,20 @@
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-bebas);
   --font-sans: var(--font-manrope);
+  --font-brand: var(--font-fredoka);
   --color-background: var(--color-sable);
   --color-foreground: var(--color-anthracite);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Bebas Neue is weight-400 only — block faux-bold synthesis */
+.font-display {
+  font-synthesis: none;
 }
 
 /* Prevent fixed navbar from covering anchor targets */

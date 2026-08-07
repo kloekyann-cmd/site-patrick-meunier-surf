@@ -34,7 +34,7 @@ export default function About() {
               <p>
                 J'ai commencé à shaper en 1998, après des années à réparer mes propres planches
                 dans le garage de mes parents à Capbreton. J'ai appris auprès de Mick Davie,
-                un shaper australien installé aux Landes, qui m'a transmis les bases du métier
+                un shaper australien installé en Bretagne, qui m'a transmis les bases du métier
                 à l'ancienne.
               </p>
               <p>
@@ -43,14 +43,14 @@ export default function About() {
                 et des shapes hybrides pour tous ceux qui ne rentrent dans aucune case.
               </p>
               <p>
-                Mon atelier est à Hossegor. Je travaille seul, à mon rythme. Ça prend un peu
+                Mon atelier est à Plomeur. Je travaille seul, à mon rythme. Ça prend un peu
                 plus de temps qu'une usine, mais tu sais qui a shapé ta planche — et comment.
               </p>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <span className="bg-bois/10 text-bois-fonce text-xs font-semibold px-3 py-1.5 rounded-full">
-                Hossegor, Landes
+                Penmarc'h, Finistère
               </span>
               <span className="bg-bois/10 text-bois-fonce text-xs font-semibold px-3 py-1.5 rounded-full">
                 Atelier sur RDV

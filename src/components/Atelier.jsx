@@ -3,10 +3,10 @@
 import { motion } from 'framer-motion';
 
 const etapes = [
-  { src: '/atelier/atelier-1-poncage.jpg',       alt: 'Ponçage et finition',          label: 'Ponçage' },
-  { src: '/atelier/atelier-2-pad-dessus.jpg',     alt: 'Pose du pad — vue de dessus',  label: 'Pose du pad' },
-  { src: '/atelier/atelier-3-planche-grise.jpg',  alt: 'Planche en cours de shaping',  label: 'Shaping' },
-  { src: '/atelier/atelier-4-plan-technique.jpg', alt: 'Plan technique du shape',       label: 'Plan technique' },
+  { src: '/atelier/atelier-1-poncage.jpg',       alt: "Ponçage d'une planche de surf dans l'atelier Mola Mola à Plomeur, Finistère",                label: 'Ponçage' },
+  { src: '/atelier/atelier-2-pad-dessus.jpg',     alt: "Pose du pad sur une planche de surf shapée par Mola Mola, atelier Penmarc'h",                label: 'Pose du pad' },
+  { src: '/atelier/atelier-3-planche-grise.jpg',  alt: "Planche de surf en cours de shaping chez Mola Mola, artisan-shaper à Penmarc'h, Finistère",  label: 'Shaping' },
+  { src: '/atelier/atelier-4-plan-technique.jpg', alt: "Plan technique d'un shape de planche de surf sur mesure, atelier Mola Mola Finistère",        label: 'Plan technique' },
 ];
 
 export default function Atelier() {
@@ -24,7 +24,7 @@ export default function Atelier() {
           <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-4">
             L'atelier
           </p>
-          <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-anthracite leading-[1.15]">
+          <h2 className="font-brand font-bold text-4xl sm:text-5xl lg:text-6xl text-anthracite leading-[1.15]">
             Le geste<br />
             <em className="not-italic text-anthracite/50">artisanal</em>
           </h2>

@@ -48,7 +48,7 @@ function Lightbox({ board, onClose }) {
         >
           <img
             src={`/boards-gallery/${board.file}`}
-            alt={board.name}
+            alt={`${board.name} — planche de surf shapée par Mola Mola à Penmarc'h, Finistère`}
             className="max-h-[80vh] max-w-[90vw] object-contain rounded-sm shadow-2xl bg-white"
           />
           <p className="mt-4 font-display text-lg font-bold text-sable tracking-tight">
@@ -88,7 +88,7 @@ export default function Gallery() {
           <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-4">
             Créations
           </p>
-          <h2 className="font-display text-5xl sm:text-6xl font-bold text-anthracite leading-[1.15]">
+          <h2 className="font-brand font-bold text-4xl sm:text-5xl text-anthracite leading-[1.15]">
             Galerie
           </h2>
         </motion.div>
@@ -109,7 +109,7 @@ export default function Gallery() {
               <div className="aspect-[3/4] overflow-hidden">
                 <img
                   src={`/boards-gallery/${board.file}`}
-                  alt={board.name}
+                  alt={`${board.name} — planche de surf shapée par Mola Mola à Penmarc'h, Finistère`}
                   className="w-full h-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.04]"
                 />
               </div>

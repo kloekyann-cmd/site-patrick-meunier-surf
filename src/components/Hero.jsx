@@ -61,7 +61,8 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-6"
+          className="text-xs font-medium tracking-[0.25em] uppercase text-anthracite mb-6"
+          style={{ textShadow: '0 1px 8px rgba(255,255,255,0.4)' }}
         >
           Penmarc'h · Plomeur
         </motion.p>
@@ -70,10 +71,24 @@ export default function Hero() {
           initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="font-display font-black text-[clamp(4rem,10vw,8rem)] text-sable leading-[1.15] tracking-tight mb-6"
+          className="font-brand font-bold text-[clamp(4rem,10vw,8rem)] text-sable leading-[1.15] tracking-tight mb-6"
+          style={{
+            textShadow: '0 4px 30px rgba(0,0,0,0.6), 0 2px 10px rgba(0,0,0,0.5)',
+            WebkitTextStroke: '2px currentColor',
+            paintOrder: 'stroke fill',
+          }}
         >
           Mola<br />Mola
         </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.42 }}
+          className="font-brand text-xl sm:text-2xl text-turquoise mb-6"
+        >
+          La Torche · Surf &amp; Réparation
+        </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -110,7 +125,8 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Stats + social */}
+        {/* Stats + social — masqué temporairement (données "—" non disponibles)
+            Réactiver quand les vrais chiffres sont connus.
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -144,6 +160,7 @@ export default function Hero() {
             </div>
           </div>
         </motion.div>
+        */}
 
       </div>
     </section>
