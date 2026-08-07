@@ -38,7 +38,7 @@ const partners = [
   },
   {
     id: 'plongee',
-    contact: 'Sebastien',
+    contact: 'Sébastien',
     company: 'Plongée Pro Services',
     address: null,
     phone: '06 09 05 07 09',

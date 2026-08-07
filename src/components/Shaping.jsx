@@ -5,11 +5,11 @@ import { motion } from 'framer-motion';
 const processus = ['Consultation', 'Shaping', 'Stratification', 'Livraison'];
 
 const reparations = [
-  { titre: 'Dings & impacts',    delai: '1–3 j.' },
-  { titre: 'Délaminage',         delai: '3–7 j.' },
-  { titre: 'Ailerons & fin box', delai: '1–2 j.' },
-  { titre: 'Leash plug',         delai: '1 j.'   },
-  { titre: 'Résinage complet',   delai: '5–10 j.' },
+  'Dings & impacts',
+  'Délaminage',
+  'Ailerons & fin box',
+  'Leash plug',
+  'Résinage complet',
 ];
 
 export default function Shaping() {
@@ -40,8 +40,8 @@ export default function Shaping() {
             <h2 className="font-brand font-bold text-4xl sm:text-5xl text-anthracite leading-[1.15] mb-8">
               Sur mesure
             </h2>
-            <p className="text-anthracite-mid/60 italic text-[15px] mb-10">
-              [Description à venir]
+            <p className="text-anthracite-mid text-[15px] leading-relaxed mb-10">
+              Chaque planche est façonnée à la main, sur mesure, selon votre gabarit, votre niveau et vos spots. Shortboards, longboards, fish, mini-mals, jusqu'aux planches de wing foil — toutes les formes sont pensées et shapées à l'atelier, à Penmarc'h.
             </p>
             <ol className="space-y-5">
               {processus.map((step, i) => (
@@ -72,14 +72,13 @@ export default function Shaping() {
             <h2 className="font-brand font-bold text-4xl sm:text-5xl text-anthracite leading-[1.15] mb-8">
               Réparation
             </h2>
-            <p className="text-anthracite-mid/60 italic text-[15px] mb-10">
-              [Description à venir]
+            <p className="text-anthracite-mid text-[15px] leading-relaxed mb-10">
+              Ding, delam, aileron cassé, fond percé : votre planche est réparée à l'atelier, quel que soit le modèle ou la marque. Diagnostic rapide, réparation soignée, et elle repart à l'eau.
             </p>
             <ul className="divide-y divide-sable-dark/30">
               {reparations.map((r) => (
-                <li key={r.titre} className="flex items-center justify-between py-4">
-                  <span className="text-sm text-anthracite">{r.titre}</span>
-                  <span className="text-xs text-anthracite-mid tabular-nums">{r.delai}</span>
+                <li key={r} className="py-4">
+                  <span className="text-sm text-anthracite">{r}</span>
                 </li>
               ))}
             </ul>

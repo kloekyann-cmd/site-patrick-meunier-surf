@@ -45,6 +45,19 @@ body {
   color: #2B2622;
 }
 
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes wave-rise {
+  0%   { transform: translateY(0px); }
+  25%  { transform: translateY(-18px); }
+  50%  { transform: translateY(0px); }
+  75%  { transform: translateY(18px); }
+  100% { transform: translateY(0px); }
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;

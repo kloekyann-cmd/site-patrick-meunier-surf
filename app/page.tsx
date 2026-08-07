@@ -5,10 +5,9 @@ import Atelier from "@/src/components/Atelier";
 import Ambassador from "@/src/components/Ambassador";
 import Gallery from "@/src/components/Gallery";
 import Partners from "@/src/components/Partners";
-import Thanks from "@/src/components/Thanks";
-import WetsuitRepair from "@/src/components/WetsuitRepair";
 import Contact from "@/src/components/Contact";
 import WaveDivider from "@/src/components/WaveDivider";
+import OceanDivider from "@/src/components/OceanDivider";
 
 export default function Home() {
   return (
@@ -22,9 +21,7 @@ export default function Home() {
         <Gallery />
         <WaveDivider bg="#EDE8E0" fill="#FBF7F0" />
         <Partners />
-        <Thanks />
-        <WetsuitRepair />
-        <WaveDivider bg="#FBF7F0" fill="#2B2622" />
+        <OceanDivider />
         <Contact />
       </main>
       <footer className="bg-anthracite border-t border-sable/10 py-8 px-8">

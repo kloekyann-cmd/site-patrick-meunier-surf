@@ -23,32 +23,32 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-anthracite py-32 lg:py-40 px-8 sm:px-12 lg:px-20">
+    <section id="contact" className="py-20 lg:py-24 px-8 sm:px-12 lg:px-20" style={{ background: '#0a2540' }}>
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
         viewport={{ once: true, margin: '-80px' }}
-        className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 lg:gap-32 items-start"
+        className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-start"
       >
 
         {/* Gauche : titre + photo + infos */}
         <div>
-          <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-6">
+          <p className="text-xs font-medium tracking-[0.25em] uppercase text-turquoise mb-3">
             Contact
           </p>
-          <h2 className="font-brand font-bold text-4xl sm:text-5xl text-sable leading-[1.15] mb-7">
+          <h2 className="font-brand font-bold text-5xl sm:text-6xl text-sable leading-[1.15] mb-4">
             Nous contacter
           </h2>
 
           {/* Texte d'intro */}
-          <p className="text-[14px] text-sable/70 leading-relaxed mb-10 max-w-sm">
+          <p className="text-base text-sable/70 leading-relaxed mb-6 max-w-sm">
             Pour toute réparation, devis ou fabrication de votre nouvelle planche,
             n'hésitez pas à nous solliciter ! Sur rendez-vous !
           </p>
 
           {/* Photo portrait */}
-          <div className="mb-10 w-full max-w-[260px]">
+          <div className="mb-6 w-full max-w-[180px]">
             <img
               src="/contact/patrick-portrait.jpg"
               alt="Patrick Meunier, artisan-shaper Mola Mola à Penmarc'h, Finistère"
@@ -57,7 +57,7 @@ export default function Contact() {
           </div>
 
           {/* Coordonnées */}
-          <ul className="space-y-3 text-[13px] text-sable/60 mb-10">
+          <ul className="space-y-2 text-sm text-sable/60 mb-5">
             <li>
               <a
                 href="https://maps.google.com/?q=47.834278,-4.293506"
@@ -81,11 +81,11 @@ export default function Contact() {
           </ul>
 
           {/* Carte Google Maps */}
-          <div className="mt-8 mb-10 overflow-hidden rounded">
+          <div className="mt-5 mb-5 overflow-hidden rounded">
             <iframe
               src="https://www.google.com/maps?q=47.834278,-4.293506&z=15&output=embed"
               width="100%"
-              height="260"
+              height="200"
               style={{ border: 0, display: "block" }}
               allowFullScreen=""
               loading="lazy"
@@ -99,7 +99,7 @@ export default function Contact() {
             href="https://vimeo.com/467260863"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[12px] text-turquoise hover:text-turquoise-dark transition-colors font-medium"
+            className="inline-flex items-center gap-2 text-sm text-turquoise hover:text-turquoise-dark transition-colors font-medium"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19.59 7a1 1 0 0 0-1-.06L13 9.42V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1.42l5.6 2.48A1 1 0 0 0 20 16V8a1 1 0 0 0-.41-.83z" opacity=".15"/>
@@ -113,7 +113,7 @@ export default function Contact() {
         {/* Droite : formulaire */}
         <div>
           {statut === "ok" ? (
-            <div className="py-20 flex flex-col items-start gap-4">
+            <div className="py-10 flex flex-col items-start gap-4">
               <p className="font-display text-3xl font-bold text-sable">Message envoyé.</p>
               <p className="text-sm text-sable/40">Nous vous répondrons dans les meilleurs délais.</p>
               <button
@@ -124,10 +124,10 @@ export default function Contact() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form onSubmit={handleSubmit} className="space-y-5">
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="nom" className="text-[10px] font-semibold tracking-[0.2em] uppercase text-sable/40">
+                <label htmlFor="nom" className="text-xs font-semibold tracking-[0.2em] uppercase text-sable/40">
                   Nom
                 </label>
                 <input
@@ -138,12 +138,12 @@ export default function Contact() {
                   value={form.nom}
                   onChange={handleChange}
                   placeholder="Votre nom"
-                  className="bg-transparent border-b border-sable/15 py-3 text-sm text-sable placeholder:text-sable/20 focus:outline-none focus:border-turquoise transition-colors"
+                  className="bg-transparent border-b border-sable/15 py-2.5 text-base text-sable placeholder:text-sable/20 focus:outline-none focus:border-turquoise transition-colors"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-[10px] font-semibold tracking-[0.2em] uppercase text-sable/40">
+                <label htmlFor="email" className="text-xs font-semibold tracking-[0.2em] uppercase text-sable/40">
                   Email
                 </label>
                 <input
@@ -154,12 +154,12 @@ export default function Contact() {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="votre@email.fr"
-                  className="bg-transparent border-b border-sable/15 py-3 text-sm text-sable placeholder:text-sable/20 focus:outline-none focus:border-turquoise transition-colors"
+                  className="bg-transparent border-b border-sable/15 py-2.5 text-base text-sable placeholder:text-sable/20 focus:outline-none focus:border-turquoise transition-colors"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-[10px] font-semibold tracking-[0.2em] uppercase text-sable/40">
+                <label htmlFor="message" className="text-xs font-semibold tracking-[0.2em] uppercase text-sable/40">
                   Message
                 </label>
                 <textarea
@@ -170,7 +170,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Votre message"
-                  className="bg-transparent border-b border-sable/15 py-3 text-sm text-sable placeholder:text-sable/20 focus:outline-none focus:border-turquoise transition-colors resize-none"
+                  className="bg-transparent border-b border-sable/15 py-2.5 text-base text-sable placeholder:text-sable/20 focus:outline-none focus:border-turquoise transition-colors resize-none"
                 />
               </div>
 
