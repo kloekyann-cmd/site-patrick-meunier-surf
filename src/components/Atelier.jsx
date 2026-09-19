@@ -7,6 +7,8 @@ const etapes = [
   { src: '/atelier/atelier-2-pad-dessus.jpg',     alt: "Pose du pad sur une planche de surf shapée par Mola Mola, atelier Penmarc'h",                label: 'Pose du pad' },
   { src: '/atelier/atelier-3-planche-grise.jpg',  alt: "Planche de surf en cours de shaping chez Mola Mola, artisan-shaper à Penmarc'h, Finistère",  label: 'Shaping' },
   { src: '/atelier/atelier-4-plan-technique.jpg', alt: "Plan technique d'un shape de planche de surf sur mesure, atelier Mola Mola Finistère",        label: 'Plan technique' },
+  { src: '/atelier/atelier-poncage-planche.jpg',  alt: "Patrick ponçant une planche de surf au flex dans l'atelier Mola Mola à Plomeur, Finistère",   label: 'Ponçage flex' },
+  { src: '/atelier/atelier-patrick-resine.jpg',   alt: "Portrait de Patrick préparant la résine dans l'atelier Mola Mola, shaper artisan en Finistère", label: 'Résine' },
 ];
 
 export default function Atelier() {

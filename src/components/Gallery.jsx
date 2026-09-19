@@ -93,34 +93,48 @@ export default function Gallery() {
           </h2>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"
-        >
-          {visible.map((board, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-sm overflow-hidden shadow-sm cursor-zoom-in"
-              onClick={() => setSelected(board)}
-            >
-              <div className="aspect-[3/4] overflow-hidden">
-                <img
-                  src={`/boards-gallery/${board.file}`}
-                  alt={`${board.name} — planche de surf shapée par Mola Mola à Penmarc'h, Finistère`}
-                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.04]"
-                />
+        {boardsData.length === 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+            viewport={{ once: true, margin: '-80px' }}
+            className="py-24 text-center"
+          >
+            <p className="font-sans text-sm text-anthracite-mid tracking-wide">
+              Galerie en cours de mise à jour
+            </p>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+            viewport={{ once: true, margin: '-80px' }}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"
+          >
+            {visible.map((board, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-sm overflow-hidden shadow-sm cursor-zoom-in"
+                onClick={() => setSelected(board)}
+              >
+                <div className="aspect-[3/4] overflow-hidden">
+                  <img
+                    src={`/boards-gallery/${board.file}`}
+                    alt={`${board.name} — planche de surf shapée par Mola Mola à Penmarc'h, Finistère`}
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="px-3 pb-3 pt-2 border-t border-sable-dark/20">
+                  <p className="font-sans font-bold text-xs text-anthracite leading-snug">
+                    {board.name}
+                  </p>
+                </div>
               </div>
-              <div className="px-3 pb-3 pt-2 border-t border-sable-dark/20">
-                <p className="font-sans font-bold text-xs text-anthracite leading-snug">
-                  {board.name}
-                </p>
-              </div>
-            </div>
-          ))}
-        </motion.div>
+            ))}
+          </motion.div>
+        )}
 
         {remaining > 0 && (
           <div className="mt-12 text-center">
