@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Fredoka, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const bebasNeue = Bebas_Neue({
@@ -103,6 +104,17 @@ export default function RootLayout({
             backgroundSize: '200px 200px',
           }}
         />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TSSC6XRL"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         {children}
       </body>
     </html>
